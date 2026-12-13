@@ -1,0 +1,8 @@
+# Ignore everything by default so secrets (config.json / LINE tokens) and raw company files are NEVER pushed
+*
+
+# Allow only GitHub Pages dashboard files and this .gitignore
+!.gitignore
+!index.html
+!docs/
+!docs/index.html
