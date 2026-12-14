@@ -6,3 +6,5 @@
 !index.html
 !docs/
 !docs/index.html
+!docs/dwg/
+!docs/dwg/*.jpg
