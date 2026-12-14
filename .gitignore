@@ -4,9 +4,5 @@
 # Allow only GitHub Pages dashboard files and this .gitignore
 !.gitignore
 !index.html
-!dwg/
-!dwg/*.jpg
 !docs/
 !docs/index.html
-!docs/dwg/
-!docs/dwg/*.jpg
