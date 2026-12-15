@@ -1246,9 +1246,9 @@ function openDetail(so, line, rel) {
   const r = DATA.so_rows.find(x => String(x.so)===String(so) && String(x.line)===String(line) && String(x.rel)===String(rel));
   if (!r) return;
   const shortHtml = r.shortages.length
-    ? `<table><thead><tr><th>Parent Job</th><th>PartNum</th><th>Description</th><th>Type</th><th class="num">Short</th><th>First Job</th><th>Job Due</th><th>WCCode</th><th>PO DueDate</th><th>PONum</th><th class="num">PO Qty</th><th>Vendor Name</th></tr></thead>
+    ? `<table><thead><tr><th>Parent Job</th><th>PartNum</th><th>Type</th><th class="num">Short</th><th>First Job</th><th>Job Due</th><th>WCCode</th><th>PO DueDate</th><th>PONum</th><th class="num">PO Qty</th><th>Vendor Name</th></tr></thead>
        <tbody>${r.shortages.map(s => `<tr>
-         <td>${s.parent_job}</td><td>${fmtPartLink(s.part, false)}</td><td style="max-width:260px;overflow:hidden;text-overflow:ellipsis" title="${String(s.desc||'').replace(/"/g,'&quot;')}">${s.desc||'-'}</td><td>${s.type}</td><td class="num" style="color:var(--amber)"><b>${s.short}</b></td>
+         <td>${s.parent_job}</td><td><b>${s.part}</b></td><td>${s.type}</td><td class="num" style="color:var(--amber)"><b>${s.short}</b></td>
          <td>${s.first_job||'-'}</td><td>${fmtDispDate(s.job_due)}</td><td>${s.wc||'-'}</td>
          <td>${fmtDispDate(s.po_due)}</td><td><b>${s.po||'-'}</b></td>
          <td class="num">${s.po ? s.po_qty : '-'}</td><td>${s.vendor||'-'}</td>
@@ -1258,7 +1258,7 @@ function openDetail(so, line, rel) {
   document.getElementById('modalBody').innerHTML = `
     <button class="close-btn" onclick="closeModal()">ปิด</button>
     <h2>S.O.# ${r.so} (Customer PO: ${r.po || '-'}) — <span class="badge ${r.code}">${r.status}</span></h2>
-    <p class="meta" style="margin-bottom:12px">Line ${r.line} / Rel ${r.rel} | Part: ${fmtPartLink(r.part, false)} | ${r.desc} | ReqDate: <b>${fmtDispDate(r.req_date)}</b> | Rem: <b>${r.rem_qty}</b> | Onhand: <b>${r.onhand}</b></p>
+    <p class="meta" style="margin-bottom:12px">Line ${r.line} / Rel ${r.rel} | Part: <b>${r.part}</b> | ${r.desc} | ReqDate: <b>${fmtDispDate(r.req_date)}</b> | Rem: <b>${r.rem_qty}</b> | Onhand: <b>${r.onhand}</b></p>
     <p class="meta" style="margin-bottom:12px">Open Jobs: <b>${r.jobs || '-'}</b> | WCCodes: <b>${r.wc || '-'}</b> | OP Due: <b>${fmtDispDate(r.op_due)}</b> | WIP After CNC: <b>${r.wip_cnc || '-'}</b> | Build: <b>${r.build_hrs}h</b> | Man: <b>${r.man_hrs}h</b></p>
     <h3 style="font-size:1rem;margin:10px 0">รายการ BOM ที่ขาด (${r.shortages.length})</h3>
     ${shortHtml}`;
